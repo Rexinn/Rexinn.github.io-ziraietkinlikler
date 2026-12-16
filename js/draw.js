@@ -11,10 +11,6 @@
 
   function runSuspenseDraw(isBackup = false) {
     const { state, getEligibleParticipants, showToast, playTone } = window.CekilisStore;
-    if (!state.adminUnlocked) {
-      showToast('Çekilişi yalnızca Yönetim Panelinden yönetici başlatabilir.', 'error');
-      return;
-    }
     const eligible = getEligibleParticipants();
     if (eligible.length === 0 || state.isDrawing) {
       showToast('Çekiliş için uygun katılımcı bulunmuyor.', 'error');
@@ -25,10 +21,6 @@
     state.isDrawing = true;
     document.getElementById('startDrawBtn').disabled = true;
     document.getElementById('startBackupDrawBtn').disabled = true;
-    const adminDrawBtn = document.getElementById('adminStartDrawBtn');
-    const adminBackupBtn = document.getElementById('adminStartBackupBtn');
-    if (adminDrawBtn) adminDrawBtn.disabled = true;
-    if (adminBackupBtn) adminBackupBtn.disabled = true;
 
     const durationSec = parseInt(document.getElementById('suspenseSelect').value, 10) || 8;
     const spotlightBox = document.getElementById('spotlightBox');

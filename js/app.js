@@ -71,7 +71,10 @@
     });
   }
 
-  function openAdminPinModal() {
+  let pendingProtectedTab = 'admin';
+
+  function openAdminPinModal(targetTab = 'admin') {
+    pendingProtectedTab = targetTab;
     document.getElementById('adminPinError').classList.add('hidden');
     document.getElementById('adminPinInput').value = '';
     document.getElementById('adminPinModal').classList.remove('hidden');
@@ -83,8 +86,8 @@
       showToast('Çekiliş devam ederken sekme değiştirilemez.', 'error');
       return;
     }
-    if (tabName === 'admin' && !state.adminUnlocked) {
-      openAdminPinModal();
+    if ((tabName === 'admin' || tabName === 'draw') && !state.adminUnlocked) {
+      openAdminPinModal(tabName);
       return;
     }
     state.activeTab = tabName;
@@ -190,11 +193,7 @@
     }
 
     document.getElementById('winnersCountBadge').textContent = state.winners.length;
-    document.getElementById('clearWinnersBtn').classList.toggle('hidden', !state.adminUnlocked || state.winners.length === 0);
-    const drawAdminControls = document.getElementById('drawAdminControls');
-    const drawLockedNotice = document.getElementById('drawLockedNotice');
-    if (drawAdminControls) drawAdminControls.classList.toggle('hidden', !state.adminUnlocked);
-    if (drawLockedNotice) drawLockedNotice.classList.toggle('hidden', state.adminUnlocked);
+    document.getElementById('clearWinnersBtn').classList.toggle('hidden', state.winners.length === 0);
     const winnersBox = document.getElementById('winnersListContainer');
     if (state.winners.length === 0) {
       winnersBox.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #64748b; font-size: 13px; padding: 16px 0;">Henüz kazanan belirlenmedi.</p>`;
@@ -211,14 +210,8 @@
       `).join('');
     }
 
-    const drawDisabled = state.isDrawing || eligible.length === 0 || !state.adminUnlocked;
-    const adminBtnDisabled = state.isDrawing || eligible.length === 0;
-    document.getElementById('startDrawBtn').disabled = drawDisabled;
-    document.getElementById('startBackupDrawBtn').disabled = drawDisabled;
-    const adminDrawBtn = document.getElementById('adminStartDrawBtn');
-    const adminBackupBtn = document.getElementById('adminStartBackupBtn');
-    if (adminDrawBtn) adminDrawBtn.disabled = adminBtnDisabled;
-    if (adminBackupBtn) adminBackupBtn.disabled = adminBtnDisabled;
+    document.getElementById('startDrawBtn').disabled = state.isDrawing || eligible.length === 0;
+    document.getElementById('startBackupDrawBtn').disabled = state.isDrawing || eligible.length === 0;
   }
 
   function bindEvents() {
@@ -384,7 +377,6 @@
     });
     document.getElementById('lockAdminBtn').addEventListener('click', () => {
       state.adminUnlocked = false;
-      renderAll();
       setActiveTab('lobby');
       showToast('Yönetim paneli kilitlendi.', 'info');
     });
@@ -397,9 +389,8 @@
       if (entered === state.adminPin) {
         state.adminUnlocked = true;
         document.getElementById('adminPinModal').classList.add('hidden');
-        renderAll();
-        setActiveTab('admin');
-        showToast('Yönetim paneli kilidi açıldı.', 'success');
+        setActiveTab(pendingProtectedTab || 'admin');
+        showToast('Yetkili erişimi açıldı.', 'success');
       } else {
         document.getElementById('adminPinError').classList.remove('hidden');
         document.getElementById('adminPinInput').select();
@@ -453,14 +444,6 @@
 
     document.getElementById('startDrawBtn').addEventListener('click', () => window.CekilisDraw.runSuspenseDraw(false));
     document.getElementById('startBackupDrawBtn').addEventListener('click', () => window.CekilisDraw.runSuspenseDraw(true));
-    document.getElementById('adminStartDrawBtn').addEventListener('click', () => {
-      setActiveTab('draw');
-      window.CekilisDraw.runSuspenseDraw(false);
-    });
-    document.getElementById('adminStartBackupBtn').addEventListener('click', () => {
-      setActiveTab('draw');
-      window.CekilisDraw.runSuspenseDraw(true);
-    });
 
     document.getElementById('quickAdminBtn').addEventListener('click', () => {
       setActiveTab(state.activeTab === 'admin' ? 'lobby' : 'admin');
