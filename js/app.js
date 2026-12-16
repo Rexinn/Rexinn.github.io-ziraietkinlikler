@@ -212,12 +212,13 @@
     }
 
     const drawDisabled = state.isDrawing || eligible.length === 0 || !state.adminUnlocked;
+    const adminBtnDisabled = state.isDrawing || eligible.length === 0;
     document.getElementById('startDrawBtn').disabled = drawDisabled;
     document.getElementById('startBackupDrawBtn').disabled = drawDisabled;
     const adminDrawBtn = document.getElementById('adminStartDrawBtn');
     const adminBackupBtn = document.getElementById('adminStartBackupBtn');
-    if (adminDrawBtn) adminDrawBtn.disabled = drawDisabled;
-    if (adminBackupBtn) adminBackupBtn.disabled = drawDisabled;
+    if (adminDrawBtn) adminDrawBtn.disabled = adminBtnDisabled;
+    if (adminBackupBtn) adminBackupBtn.disabled = adminBtnDisabled;
   }
 
   function bindEvents() {
@@ -396,6 +397,7 @@
       if (entered === state.adminPin) {
         state.adminUnlocked = true;
         document.getElementById('adminPinModal').classList.add('hidden');
+        renderAll();
         setActiveTab('admin');
         showToast('Yönetim paneli kilidi açıldı.', 'success');
       } else {
