@@ -5,5 +5,5 @@
 // Örnek: "https://cekilis-projem-default-rtdb.europe-west1.firebasedatabase.app"
 
 window.CEKILIS_CONFIG = {
-  firebaseDatabaseUrl: ""
+  firebaseDatabaseUrl: "https://zirai-b8a6c-default-rtdb.firebaseio.com/"
 };
