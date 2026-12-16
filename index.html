@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Büyük Çekiliş — QR Katılım &amp; Yönetim Paneli</title>
+  <title>Zirai Etkinlikler Çekiliş — QR Katılım &amp; Yönetim Paneli</title>
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -121,7 +121,7 @@
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
           </div>
           <h2 class="h2-title" style="font-size: 24px;">Çekiliş Kayıt Ekranı</h2>
-          <p class="sub-text"><span id="checkinEventSubtitle" class="text-indigo" style="font-weight: 600;">Yılbaşı Büyük Çekilişi</span> için adınızı ve soyadınızı yazarak giriş yapın.</p>
+          <p class="sub-text"><span id="checkinEventSubtitle" class="text-indigo" style="font-weight: 600;">Zirai Etkinlikler Büyük Çekilişi</span> için adınızı ve soyadınızı yazarak giriş yapın.</p>
           <div class="pill mt-3" style="background: rgba(30, 41, 59, 0.9); border-color: var(--border); color: #cbd5e1;">
             Şu an <strong id="checkinTotalCount" style="color: #fff;">0</strong> katılımcı kayıtlı
           </div>
@@ -130,15 +130,15 @@
         <form id="checkinForm">
           <div class="mb-4">
             <label for="checkinFirstName" class="field-label">Adınız *</label>
-            <input id="checkinFirstName" type="text" required maxlength="40" placeholder="Örn: Ahmet" class="input" />
+            <input id="checkinFirstName" type="text" required maxlength="40" placeholder="Örn: Yiğit" class="input" />
           </div>
           <div class="mb-4">
             <label for="checkinLastName" class="field-label">Soyadınız *</label>
-            <input id="checkinLastName" type="text" required maxlength="40" placeholder="Örn: Yılmaz" class="input" />
+            <input id="checkinLastName" type="text" required maxlength="40" placeholder="Örn: Erbil" class="input" />
           </div>
           <div class="mb-4">
-            <label for="checkinNote" class="field-label">Birim / Not (İsteğe Bağlı)</label>
-            <input id="checkinNote" type="text" maxlength="50" placeholder="Örn: Tasarım Ekibi" class="input" />
+            <label for="checkinNote" class="field-label">Not (İsteğe Bağlı)</label>
+            <input id="checkinNote" type="text" maxlength="50" placeholder="" class="input" />
           </div>
           <button type="submit" class="btn btn-emerald btn-full" style="padding: 13px;">Çekilişe Katıl</button>
         </form>
@@ -330,7 +330,7 @@
       <button id="closeQrModalBtn" class="modal-close" aria-label="Kapat">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
-      <h3 id="modalEventTitle" class="h2-title" style="font-size: 22px;">Yılbaşı Büyük Çekilişi</h3>
+      <h3 id="modalEventTitle" class="h2-title" style="font-size: 22px;">Zirai Etkinlikler Çekilişi</h3>
       <p class="sub-text mb-4">Çekilişe katılmak için QR kodu okutun</p>
       <div class="qr-box-wrap lg">
         <div id="modalQrBox" class="qr-container"></div>
