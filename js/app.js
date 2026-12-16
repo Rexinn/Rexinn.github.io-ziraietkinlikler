@@ -190,7 +190,11 @@
     }
 
     document.getElementById('winnersCountBadge').textContent = state.winners.length;
-    document.getElementById('clearWinnersBtn').classList.toggle('hidden', state.winners.length === 0);
+    document.getElementById('clearWinnersBtn').classList.toggle('hidden', !state.adminUnlocked || state.winners.length === 0);
+    const drawAdminControls = document.getElementById('drawAdminControls');
+    const drawLockedNotice = document.getElementById('drawLockedNotice');
+    if (drawAdminControls) drawAdminControls.classList.toggle('hidden', !state.adminUnlocked);
+    if (drawLockedNotice) drawLockedNotice.classList.toggle('hidden', state.adminUnlocked);
     const winnersBox = document.getElementById('winnersListContainer');
     if (state.winners.length === 0) {
       winnersBox.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #64748b; font-size: 13px; padding: 16px 0;">Henüz kazanan belirlenmedi.</p>`;
@@ -207,8 +211,13 @@
       `).join('');
     }
 
-    document.getElementById('startDrawBtn').disabled = state.isDrawing || eligible.length === 0;
-    document.getElementById('startBackupDrawBtn').disabled = state.isDrawing || eligible.length === 0;
+    const drawDisabled = state.isDrawing || eligible.length === 0 || !state.adminUnlocked;
+    document.getElementById('startDrawBtn').disabled = drawDisabled;
+    document.getElementById('startBackupDrawBtn').disabled = drawDisabled;
+    const adminDrawBtn = document.getElementById('adminStartDrawBtn');
+    const adminBackupBtn = document.getElementById('adminStartBackupBtn');
+    if (adminDrawBtn) adminDrawBtn.disabled = drawDisabled;
+    if (adminBackupBtn) adminBackupBtn.disabled = drawDisabled;
   }
 
   function bindEvents() {
@@ -374,6 +383,7 @@
     });
     document.getElementById('lockAdminBtn').addEventListener('click', () => {
       state.adminUnlocked = false;
+      renderAll();
       setActiveTab('lobby');
       showToast('Yönetim paneli kilitlendi.', 'info');
     });
@@ -441,6 +451,14 @@
 
     document.getElementById('startDrawBtn').addEventListener('click', () => window.CekilisDraw.runSuspenseDraw(false));
     document.getElementById('startBackupDrawBtn').addEventListener('click', () => window.CekilisDraw.runSuspenseDraw(true));
+    document.getElementById('adminStartDrawBtn').addEventListener('click', () => {
+      setActiveTab('draw');
+      window.CekilisDraw.runSuspenseDraw(false);
+    });
+    document.getElementById('adminStartBackupBtn').addEventListener('click', () => {
+      setActiveTab('draw');
+      window.CekilisDraw.runSuspenseDraw(true);
+    });
 
     document.getElementById('quickAdminBtn').addEventListener('click', () => {
       setActiveTab(state.activeTab === 'admin' ? 'lobby' : 'admin');
