@@ -201,9 +201,14 @@
             <p id="suspensePhaseText" class="mt-2" style="font-size: 12px; font-weight: 600; color: var(--amber-light);">İsimler karıştırılıyor...</p>
           </div>
 
-          <div class="mt-4" style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <div id="drawAdminControls" class="hidden mt-4" style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
             <button id="startDrawBtn" class="btn btn-amber btn-lg">Çekilişi Başlat</button>
             <button id="startBackupDrawBtn" class="btn btn-secondary" style="padding: 14px 20px;">Yedek Talihli Çek</button>
+          </div>
+          <div id="drawLockedNotice" class="mt-4">
+            <span class="pill" style="background: rgba(245, 158, 11, 0.12); border-color: rgba(251, 191, 36, 0.3); color: var(--amber-light);">
+              Çekilişi yalnızca Yönetim Panelinden yönetici başlatabilir
+            </span>
           </div>
         </div>
       </div>
@@ -243,6 +248,15 @@
 
       <div class="admin-grid">
         <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="card" style="border-color: rgba(251, 191, 36, 0.35);">
+            <h3 class="h2-title mb-2" style="font-size: 16px;">Çekiliş Kontrolü</h3>
+            <p class="sub-text mb-4">Çekilişi yalnızca yönetici buradan başlatabilir.</p>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <button id="adminStartDrawBtn" type="button" class="btn btn-amber btn-full">Çekilişi Başlat</button>
+              <button id="adminStartBackupBtn" type="button" class="btn btn-secondary btn-full">Yedek Talihli Çek</button>
+            </div>
+          </div>
+
           <div class="card">
             <div class="flex-row mb-4">
               <h3 class="h2-title" style="font-size: 16px;">Katılımcı Ekle</h3>
