@@ -72,6 +72,8 @@
   }
 
   let pendingProtectedTab = 'admin';
+  let lastSeenWinnerKey = null;
+  let hasInitialWinnerSync = false;
 
   function openAdminPinModal(targetTab = 'admin') {
     pendingProtectedTab = targetTab;
@@ -190,6 +192,55 @@
           </td>
         </tr>
       `).join('');
+    }
+
+    // Live Winner Broadcast Banner on Lobby (all devices)
+    const liveBanner = document.getElementById('liveWinnerBanner');
+    if (liveBanner) {
+      if (state.winners.length === 0) {
+        liveBanner.classList.add('hidden');
+        lastSeenWinnerKey = null;
+        hasInitialWinnerSync = true;
+      } else {
+        const latest = state.winners[0];
+        const latestKey = String(latest.winKey || latest.createdAt || `${latest.id}-${latest.ticket}`);
+        document.getElementById('liveWinnerBadge').textContent = latest.isBackup
+          ? 'Yedek Talihli Açıklandı'
+          : 'Tebrikler! Kazanan Açıklandı';
+        document.getElementById('liveWinnerName').textContent = latest.fullName || '';
+        document.getElementById('liveWinnerMeta').textContent = `Bilet #${latest.ticket} • ${latest.prize || state.prizeName} • ${latest.drawnAt || ''}`;
+
+        const historyEl = document.getElementById('liveWinnerHistory');
+        if (historyEl) {
+          if (state.winners.length > 1) {
+            historyEl.classList.remove('hidden');
+            historyEl.innerHTML = state.winners.slice(1).map((w, idx) => `
+              <span class="live-winner-chip">
+                <strong style="color: ${w.isBackup ? '#a5b4fc' : '#fcd34d'};">${w.isBackup ? 'Yedek' : (state.winners.length - 1 - idx) + '.'}</strong>
+                <span>${esc(w.fullName)}</span>
+                <span style="color: #94a3b8;">#${w.ticket}</span>
+              </span>
+            `).join('');
+          } else {
+            historyEl.classList.add('hidden');
+            historyEl.innerHTML = '';
+          }
+        }
+
+        const wasHidden = liveBanner.classList.contains('hidden');
+        liveBanner.classList.remove('hidden');
+
+        if (hasInitialWinnerSync && lastSeenWinnerKey !== latestKey && state.activeTab !== 'draw') {
+          if (typeof window.confetti === 'function') {
+            window.confetti({ particleCount: 90, spread: 70, origin: { y: 0.5 } });
+          }
+          showToast(`Kazanan: ${latest.fullName} (#${latest.ticket})`, 'success');
+        } else if (wasHidden && !hasInitialWinnerSync) {
+          // Do not fire surprise confetti on initial page load
+        }
+        lastSeenWinnerKey = latestKey;
+        hasInitialWinnerSync = true;
+      }
     }
 
     document.getElementById('winnersCountBadge').textContent = state.winners.length;
