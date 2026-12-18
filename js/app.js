@@ -99,6 +99,113 @@
     } catch (e) {}
   }
 
+
+  function initScratchCard() {
+    const canvas = document.getElementById('ticketScratchCanvas');
+    const quickBtn = document.getElementById('revealTicketNowBtn');
+    if (!canvas) return;
+
+    const wrap = canvas.parentElement;
+    const rect = wrap.getBoundingClientRect();
+    const w = Math.max(112, Math.round(rect.width || 112));
+    const h = Math.max(40, Math.round(rect.height || 40));
+    canvas.width = w;
+    canvas.height = h;
+    canvas.classList.remove('revealed');
+    if (quickBtn) quickBtn.style.visibility = 'visible';
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Metallic gold-silver foil gradient
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#94a3b8');
+    grad.addColorStop(0.35, '#e2e8f0');
+    grad.addColorStop(0.65, '#cbd5e1');
+    grad.addColorStop(1, '#64748b');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle sparkle stripes
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    for (let i = -h; i < w; i += 14) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + 6, 0);
+      ctx.lineTo(i - 10, h);
+      ctx.lineTo(i - 16, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('KAZIYIN ✨', w / 2, h / 2);
+
+    let isDown = false;
+    let revealed = false;
+
+    function finishReveal() {
+      if (revealed) return;
+      revealed = true;
+      canvas.classList.add('revealed');
+      if (quickBtn) quickBtn.style.visibility = 'hidden';
+      playTone(880, 0.22, 'triangle', 0.12);
+      if (typeof window.confetti === 'function') {
+        window.confetti({ particleCount: 40, spread: 55, origin: { y: 0.65 } });
+      }
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (revealed) return;
+      const r = canvas.getBoundingClientRect();
+      const x = ((clientX - r.left) / r.width) * w;
+      const y = ((clientY - r.top) / r.height) * h;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 13, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Check cleared percentage
+      const img = ctx.getImageData(0, 0, w, h).data;
+      let cleared = 0;
+      const total = w * h;
+      for (let i = 3; i < img.length; i += 16) {
+        if (img[i] < 128) cleared++;
+      }
+      if (cleared / (total / 4) > 0.38) {
+        finishReveal();
+      }
+    }
+
+    canvas.onpointerdown = (e) => {
+      isDown = true;
+      scratchAt(e.clientX, e.clientY);
+    };
+    canvas.onpointermove = (e) => {
+      if (!isDown) return;
+      scratchAt(e.clientX, e.clientY);
+    };
+    window.addEventListener('pointerup', () => { isDown = false; });
+    canvas.ontouchstart = (e) => {
+      isDown = true;
+      if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+    };
+    canvas.ontouchmove = (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+    };
+    canvas.ontouchend = () => { isDown = false; };
+
+    if (quickBtn) {
+      quickBtn.onclick = finishReveal;
+    }
+  }
+
   function renderBarcodeSvg(seedValue) {
     const svg = document.getElementById('ticketBarcodeSvg');
     if (!svg) return;
@@ -376,6 +483,7 @@
       document.getElementById('ticketHolderName').textContent = `${p.firstName} ${p.lastName}`;
       document.getElementById('ticketNumberDisplay').textContent = `#${p.ticket}`;
       renderBarcodeSvg(p.ticket);
+      setTimeout(initScratchCard, 40);
       playTone(660, 0.2, 'triangle', 0.1);
       showToast(`${p.firstName} ${p.lastName} çekilişe katıldı!`, 'success');
     });
