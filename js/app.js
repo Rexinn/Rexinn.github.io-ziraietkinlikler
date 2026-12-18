@@ -72,8 +72,78 @@
   }
 
   let pendingProtectedTab = 'admin';
+  const MY_TICKETS_KEY = 'cekilis_my_tickets_v1';
   let lastSeenWinnerKey = null;
   let hasInitialWinnerSync = false;
+  let celebratedMyWinKeys = new Set();
+
+  function getMyTickets() {
+    try {
+      const raw = localStorage.getItem(MY_TICKETS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveMyTicket(ticketInfo) {
+    try {
+      const arr = getMyTickets();
+      arr.push({
+        id: String(ticketInfo.id),
+        ticket: Number(ticketInfo.ticket),
+        fullName: `${ticketInfo.firstName} ${ticketInfo.lastName}`
+      });
+      localStorage.setItem(MY_TICKETS_KEY, JSON.stringify(arr.slice(-10)));
+    } catch (e) {}
+  }
+
+  function renderBarcodeSvg(seedValue) {
+    const svg = document.getElementById('ticketBarcodeSvg');
+    if (!svg) return;
+    let seed = Math.abs(Number(seedValue) || 1234) + 17;
+    let x = 4;
+    let bars = '';
+    while (x < 236) {
+      seed = (seed * 9301 + 49297) % 233280;
+      const w = (seed % 3) + 1.5;
+      const gap = ((seed >> 2) % 3) + 1.5;
+      if (x + w <= 236) {
+        bars += `<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="28" fill="#1c1917" rx="0.5"/>`;
+      }
+      x += w + gap;
+    }
+    svg.innerHTML = bars;
+  }
+
+  function checkAndShowPersonalWinner(latest, latestKey) {
+    if (celebratedMyWinKeys.has(latestKey)) return;
+    const myTickets = getMyTickets();
+    const isMine = myTickets.some(t =>
+      (latest.id && String(t.id) === String(latest.id)) ||
+      (Number(t.ticket) === Number(latest.ticket) && t.fullName.toLowerCase() === String(latest.fullName || '').toLowerCase())
+    );
+    if (!isMine) return;
+
+    celebratedMyWinKeys.add(latestKey);
+    const overlay = document.getElementById('personalWinnerOverlay');
+    if (!overlay) return;
+    document.getElementById('personalWinnerTitle').textContent = latest.isBackup ? 'YEDEK TALİHLİSİNİZ!' : 'KAZANDINIZ!';
+    document.getElementById('personalWinnerSub').textContent = latest.isBackup
+      ? `Yedek talihli olarak "${latest.prize || state.prizeName}" için seçildiniz! Hazırda bekleyin.`
+      : `Tebrikler ${latest.fullName}! "${latest.prize || state.prizeName}" ödülü sizin. Lütfen sahneye gelin!`;
+    document.getElementById('personalWinnerTicket').textContent = `BİLET #${latest.ticket}`;
+    overlay.classList.remove('hidden');
+
+    if (typeof window.CekilisStore.playFanfare === 'function') {
+      window.CekilisStore.playFanfare();
+    }
+    if (typeof window.confetti === 'function') {
+      window.confetti({ particleCount: 140, spread: 85, origin: { y: 0.55 } });
+      setTimeout(() => window.confetti({ particleCount: 90, spread: 100, origin: { y: 0.4 } }), 350);
+    }
+  }
 
   function openAdminPinModal(targetTab = 'admin') {
     pendingProtectedTab = targetTab;
@@ -235,6 +305,7 @@
             window.confetti({ particleCount: 90, spread: 70, origin: { y: 0.5 } });
           }
           showToast(`Kazanan: ${latest.fullName} (#${latest.ticket})`, 'success');
+          checkAndShowPersonalWinner(latest, latestKey);
         } else if (wasHidden && !hasInitialWinnerSync) {
           // Do not fire surprise confetti on initial page load
         }
@@ -299,8 +370,12 @@
 
       document.getElementById('checkinForm').classList.add('hidden');
       document.getElementById('checkinSuccessCard').classList.remove('hidden');
+      saveMyTicket(p);
+      const tTitle = document.getElementById('ticketEventTitle');
+      if (tTitle) tTitle.textContent = state.eventTitle;
       document.getElementById('ticketHolderName').textContent = `${p.firstName} ${p.lastName}`;
       document.getElementById('ticketNumberDisplay').textContent = `#${p.ticket}`;
+      renderBarcodeSvg(p.ticket);
       playTone(660, 0.2, 'triangle', 0.1);
       showToast(`${p.firstName} ${p.lastName} çekilişe katıldı!`, 'success');
     });
@@ -496,13 +571,20 @@
     document.getElementById('startDrawBtn').addEventListener('click', () => window.CekilisDraw.runSuspenseDraw(false));
     document.getElementById('startBackupDrawBtn').addEventListener('click', () => window.CekilisDraw.runSuspenseDraw(true));
 
+    const closeWinBtn = document.getElementById('closePersonalWinnerBtn');
+    if (closeWinBtn) {
+      closeWinBtn.addEventListener('click', () => {
+        document.getElementById('personalWinnerOverlay').classList.add('hidden');
+      });
+    }
+
     document.getElementById('quickAdminBtn').addEventListener('click', () => {
       setActiveTab(state.activeTab === 'admin' ? 'lobby' : 'admin');
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        ['qrModal', 'bulkModal', 'editModal', 'confirmClearModal', 'adminPinModal'].forEach(id => {
+        ['qrModal', 'bulkModal', 'editModal', 'confirmClearModal', 'adminPinModal', 'personalWinnerOverlay'].forEach(id => {
           document.getElementById(id).classList.add('hidden');
         });
         return;
