@@ -618,3 +618,42 @@ tr:hover td { background: rgba(30, 41, 59, 0.35); }
   font-weight: 900;
   color: #fff;
 }
+
+/* Scratch-Off Ticket Foil */
+.scratch-wrap {
+  position: relative;
+  display: inline-block;
+  min-width: 112px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(254, 243, 199, 0.9);
+  border: 1.5px dashed rgba(180, 83, 9, 0.5);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+  transition: opacity 0.45s ease;
+}
+.scratch-canvas.revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+.scratch-quick-btn {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #92400e;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
