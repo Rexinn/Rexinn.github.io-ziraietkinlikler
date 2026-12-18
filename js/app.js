@@ -483,7 +483,8 @@
       document.getElementById('ticketHolderName').textContent = `${p.firstName} ${p.lastName}`;
       document.getElementById('ticketNumberDisplay').textContent = `#${p.ticket}`;
       renderBarcodeSvg(p.ticket);
-      setTimeout(initScratchCard, 40);
+      initScratchCard();
+      requestAnimationFrame(initScratchCard);
       playTone(660, 0.2, 'triangle', 0.1);
       showToast(`${p.firstName} ${p.lastName} çekilişe katıldı!`, 'success');
     });
