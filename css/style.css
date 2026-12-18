@@ -462,3 +462,159 @@ tr:hover td { background: rgba(30, 41, 59, 0.35); }
   font-size: 12px;
   color: #f8fafc;
 }
+
+/* Cinema Ticket Design */
+.cinema-ticket {
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 45%, #fcd34d 100%);
+  color: #1e1b18;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(245, 158, 11, 0.25);
+  border: 2px solid #d97706;
+  text-align: left;
+  margin-bottom: 14px;
+}
+.cinema-ticket::before,
+.cinema-ticket::after {
+  content: '';
+  position: absolute;
+  top: 56%;
+  width: 22px;
+  height: 22px;
+  background: #0f172a;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  border: 2px solid #d97706;
+}
+.cinema-ticket::before { left: -12px; }
+.cinema-ticket::after { right: -12px; }
+
+.ticket-top {
+  padding: 18px 20px 14px;
+  border-bottom: 2px dashed rgba(120, 53, 15, 0.35);
+}
+.ticket-brand {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #92400e;
+}
+.ticket-event {
+  font-size: 18px;
+  font-weight: 900;
+  color: #1c1917;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+.ticket-details-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #78350f;
+}
+.ticket-bottom {
+  padding: 14px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 251, 235, 0.45);
+}
+.ticket-holder-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #92400e;
+}
+.ticket-holder-name {
+  font-size: 17px;
+  font-weight: 900;
+  color: #0c0a09;
+  line-height: 1.2;
+}
+.ticket-num-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+.ticket-num {
+  font-size: 24px;
+  font-weight: 900;
+  color: #b45309;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.ticket-barcode {
+  margin-top: 10px;
+  height: 28px;
+  width: 100%;
+  display: block;
+}
+.ticket-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Personal Winner Fullscreen Overlay */
+.personal-winner-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: radial-gradient(circle at center, rgba(245, 158, 11, 0.35), rgba(7, 9, 19, 0.96) 70%);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.personal-winner-card {
+  max-width: 420px;
+  width: 100%;
+  border-radius: 26px;
+  padding: 32px 24px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(30, 27, 24, 0.95), rgba(15, 23, 42, 0.96));
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 60px rgba(251, 191, 36, 0.45);
+}
+.personal-winner-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  color: #090d16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 900;
+}
+.personal-winner-title {
+  font-size: 30px;
+  font-weight: 900;
+  color: #fde68a;
+  letter-spacing: -0.02em;
+}
+.personal-winner-sub {
+  font-size: 14px;
+  color: #e2e8f0;
+  margin-top: 8px;
+}
+.personal-winner-ticket {
+  display: inline-block;
+  margin: 18px 0;
+  padding: 12px 22px;
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px dashed rgba(251, 191, 36, 0.65);
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+}
