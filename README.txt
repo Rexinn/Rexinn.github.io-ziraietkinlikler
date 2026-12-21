@@ -1,4 +1,17 @@
-BÜYÜK ÇEKİLİŞ SİTESİ — CANLI (SUNUCULU) KURULUM REHBERİ
+© 2026 Tüm Hakları Saklıdır.
+
+Bu yazılımın kaynak kodu, tasarımı, algoritmaları ve tüm bileşenleri eser sahibinin fikrî mülkiyetindedir.
+
+Eser sahibinin yazılı izni olmaksızın kodun tamamının veya bir bölümünün kopyalanması, çoğaltılması, değiştirilmesi, dağıtılması, yayımlanması ya da ticari amaçlarla kullanılması yasaktır.
+
+İzinsiz kullanım ve telif hakkı ihlalleri hâlinde yasal yollara başvurma hakkı saklıdır.
+
+Geliştirici: Yiğit ERBİL
+Telif Hakkı: © 2026 – Tüm Hakları Saklıdır.
+
+
+
+ÇEKİLİŞ SİTESİ — CANLI (SUNUCULU) KURULUM REHBERİ
 
 Klasör Yapısı:
 - index.html        -> Ana sayfa
